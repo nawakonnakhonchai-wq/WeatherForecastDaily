@@ -1,0 +1,47 @@
+name: Update TMD Warnings
+
+on:
+  schedule:
+    # ทุก 30 นาที (นาทีที่ 7 และ 37) — ประกาศกรมอุตุฯ ออกได้ทุกเวลา
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+# ใช้กลุ่มเดียวกับ workflow อื่นเพื่อไม่ให้ push ชนกัน
+concurrency:
+  group: data-commit
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch TMD announcements
+        run: python scripts/update_tmd_warnings.py
+
+      - name: Commit and Push
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add tmd_warnings.json
+          # ไม่ commit ถ้าเปลี่ยนแค่เวลา updated_at
+          if git diff --cached -U0 | grep -E '^[+-] ' | grep -vq '"updated_at"'; then :; else
+            echo "No content changes."
+            exit 0
+          fi
+          git commit -m "Auto-update TMD warnings: $(TZ=Asia/Bangkok date +'%Y-%m-%d %H:%M')"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push && exit 0
+            sleep $((i * 5))
+          done
+          exit 1

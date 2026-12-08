@@ -33,4 +33,10 @@ data.provinces.forEach(p => console.log(p.name_th, p.current.temp, p.current.wea
 ## 2. พยากรณ์รายภาค (กรมอุตุนิยมวิทยา)
 `weather_update.yml` ดึงพยากรณ์ 7 วันรายภาคจาก TMD ทุก 3 ชั่วโมง → `weather.geojson`
 
-ทั้งสอง workflow อยู่ใน concurrency group เดียวกัน (`data-commit`) จึงไม่ push ชนกัน
+## 3. ประกาศกรมอุตุนิยมวิทยา (เตือนภัยลักษณะอากาศ)
+`tmd_warnings_update.yml` รันทุก 30 นาที → `scripts/update_tmd_warnings.py` → `tmd_warnings.json`
+- `announcements` — ประกาศล่าสุด 20 ฉบับจาก https://www.tmd.go.th/warning-and-events/warning-storm (หัวข้อ, ฉบับที่, เลขประกาศ, วันที่, สรุป, ลิงก์)
+- `cap_alerts` — การแจ้งเตือนภัยแบบ CAP จาก https://www.tmd.go.th/api/xml/CAP
+- ถ้าดึงจาก TMD ไม่ได้ จะคงไฟล์เดิมไว้ (workflow ไม่ล้ม) · commit เฉพาะเมื่อเนื้อหาเปลี่ยน
+
+ทุก workflow อยู่ใน concurrency group เดียวกัน (`data-commit`) จึงไม่ push ชนกัน

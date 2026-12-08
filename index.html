@@ -147,6 +147,31 @@
   footer a { color: var(--text); }
   .msg { color: var(--muted); padding: 30px 10px; text-align: center; }
 
+  /* ===== ประกาศกรมอุตุนิยมวิทยา ===== */
+  .wn-cap { display: flex; gap: 12px; align-items: flex-start; background: color-mix(in srgb, #ef4444 12%, var(--tile)); border: 1px solid color-mix(in srgb, #ef4444 35%, transparent); border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; }
+  .wn-cap .ic { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: #ef4444; color: #fff; }
+  .wn-cap .ic svg { width: 20px; height: 20px; }
+  .wn-cap b { font-size: 14px; }
+  .wn-cap p { margin: 3px 0 0; font-size: 13px; color: var(--muted); line-height: 1.55; }
+  .wn-list { display: flex; flex-direction: column; gap: 10px; }
+  .wn { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 14px; background: var(--tile); border-radius: 16px; padding: 14px; color: inherit; text-decoration: none; border: 1px solid transparent; }
+  .wn:hover { background: var(--tile-hover); }
+  .wn.latest { border-color: var(--accent); }
+  .wn .dt { text-align: center; background: var(--card); border-radius: 12px; padding: 8px 4px; align-self: start; }
+  .wn .dt .d { font-size: 22px; font-weight: 700; line-height: 1.1; }
+  .wn .dt .m { font-size: 12px; color: var(--muted); }
+  .wn .tt { font-weight: 600; font-size: 14.5px; line-height: 1.45; }
+  .wn .sm { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .wn .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 12px; }
+  .wn .tag { background: var(--card); border-radius: 8px; padding: 2px 8px; color: var(--muted); }
+  .wn .tag.new { background: #ef4444; color: #fff; font-weight: 700; }
+  .wn .tag.last { background: var(--accent); color: var(--accent-text); font-weight: 700; }
+  .wn-more { margin-top: 12px; width: 100%; border: 0; background: var(--tile); color: var(--text); border-radius: 12px; padding: 10px; cursor: pointer; font-weight: 600; }
+  .wn-more:hover { background: var(--tile-hover); }
+  .wn-src { color: var(--muted); font-size: 12px; text-decoration: none; }
+  .wn-src:hover { color: var(--text); }
+  @media (max-width: 760px) { .wn { grid-template-columns: 58px minmax(0, 1fr); gap: 10px; padding: 12px; } .wn .dt .d { font-size: 18px; } }
+
   @media (max-width: 1180px) {
     .grid { grid-template-columns: minmax(0, 1fr); }
   }
@@ -262,6 +287,7 @@
     <div class="nav-h">พยากรณ์ & แผนที่</div>
     <a href="#forecast" title="พยากรณ์ 10 วัน" aria-label="พยากรณ์ 10 วัน"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="lbl-t">พยากรณ์ 10 วัน</span></a>
     <a href="#mapcard" title="แผนที่อากาศ" aria-label="แผนที่อากาศ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span class="lbl-t">แผนที่อากาศ</span></a>
+    <a href="#warncard" title="ประกาศกรมอุตุฯ" aria-label="ประกาศกรมอุตุนิยมวิทยา"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 16.5h.01"/></svg><span class="lbl-t">ประกาศกรมอุตุฯ</span></a>
     <div class="nav-h">ข้อมูล</div>
     <a href="#tablecard" title="ตาราง 77 จังหวัด" aria-label="ตาราง 77 จังหวัด"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M10 10v9"/></svg><span class="lbl-t">ตาราง 77 จังหวัด</span></a>
     <div class="spacer"></div>
@@ -321,6 +347,16 @@
         <div class="days" id="days"></div>
       </section>
 
+      <section class="card full" id="warncard">
+        <div class="card-head">
+          <h2>ประกาศกรมอุตุนิยมวิทยา</h2>
+          <a class="wn-src" href="https://www.tmd.go.th/warning-and-events/warning-storm" target="_blank" rel="noopener" id="wn-upd">tmd.go.th ↗</a>
+        </div>
+        <div id="wn-cap"></div>
+        <div class="wn-list" id="wn-list"><div class="msg">กำลังโหลดประกาศ…</div></div>
+        <button type="button" class="wn-more" id="wn-more" hidden>ดูประกาศเพิ่มเติม</button>
+      </section>
+
       <section class="card full" id="mapcard">
         <div class="card-head">
           <h2>แผนที่ 77 จังหวัด</h2>
@@ -344,7 +380,8 @@
       <div id="updated"></div>
       ข้อมูลสภาพอากาศจาก <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0) ·
       ค่าที่แสดงเป็นจุดตัวเมืองของแต่ละจังหวัด · อัปเดตอัตโนมัติทุกชั่วโมง ·
-      ดาวน์โหลด <a href="provinces_weather.json">JSON</a> / <a href="provinces_weather.geojson">GeoJSON</a>
+      ดาวน์โหลด <a href="provinces_weather.json">JSON</a> / <a href="provinces_weather.geojson">GeoJSON</a><br>
+      ประกาศเตือนภัยจาก <a href="https://www.tmd.go.th/warning-and-events/warning-storm" target="_blank" rel="noopener">กรมอุตุนิยมวิทยา</a> · อัปเดตทุก 30 นาที · <a href="tmd_warnings.json">JSON</a>
     </footer>
   </main>
 </div>
@@ -644,7 +681,7 @@ document.getElementById("table").addEventListener("click", e => {
 
 // ไฮไลต์เมนูตามส่วนที่กำลังดู
 const navLinks = [...document.querySelectorAll('.nav a[href^="#"]')];
-const SECTIONS = ["overview", "forecast", "mapcard", "tablecard", "about"].map(id => document.getElementById(id));
+const SECTIONS = ["overview", "forecast", "warncard", "mapcard", "tablecard", "about"].map(id => document.getElementById(id));
 function syncNav() {
   let cur = SECTIONS[0];
   const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
@@ -654,6 +691,59 @@ function syncNav() {
 }
 addEventListener("scroll", syncNav, { passive: true });
 syncNav();
+
+/* ---------- ประกาศกรมอุตุนิยมวิทยา ---------- */
+(function () {
+  const URLS = ["tmd_warnings.json", "https://raw.githubusercontent.com/nawakonnakhonchai-wq/WeatherForecastDaily/main/tmd_warnings.json"];
+  const SHOW = 5;
+  const listEl = document.getElementById("wn-list"), moreBtn = document.getElementById("wn-more");
+  let ITEMS = [], expanded = false;
+  const nowTH = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+  const daysAgo = iso => Math.round((Date.parse(nowTH()) - Date.parse(iso)) / 864e5);
+  const warnIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 16.5h.01"/></svg>';
+  function render() {
+    const seen = new Set();
+    const rows = (expanded ? ITEMS : ITEMS.slice(0, SHOW)).map((a, i) => {
+      const latest = !seen.has(a.topic); seen.add(a.topic);
+      const p = a.date ? parts(a.date) : null, ago = a.date ? daysAgo(a.date) : 99;
+      const title = a.title.replace(/\s*\(\d+\s*\/\s*\d{4}\)\s*$/, "");
+      return `<a class="wn ${i === 0 ? "latest" : ""}" href="${esc(a.url)}" target="_blank" rel="noopener">
+        <div class="dt">${p ? `<div class="d">${p.d}</div><div class="m">${MON[p.m - 1]} ${String(p.y + 543).slice(2)}</div>` : "–"}</div>
+        <div>
+          <div class="tt">${esc(title)}</div>
+          ${a.summary ? `<div class="sm">${esc(a.summary)}</div>` : ""}
+          <div class="meta">
+            ${ago <= 1 ? '<span class="tag new">ใหม่</span>' : ""}
+            ${latest && a.issue ? '<span class="tag last">ฉบับล่าสุด</span>' : ""}
+            ${a.number ? `<span class="tag">ประกาศ ${esc(a.number)}</span>` : ""}
+            ${a.issue ? `<span class="tag">ฉบับที่ ${a.issue}</span>` : ""}
+            ${a.date ? `<span class="tag">${DOW_FULL[p.dow]} ${thaiDate(a.date)}</span>` : ""}
+          </div>
+        </div></a>`;
+    });
+    listEl.innerHTML = rows.join("") || '<div class="msg">ไม่มีประกาศเตือนภัยในขณะนี้</div>';
+    moreBtn.hidden = ITEMS.length <= SHOW;
+    moreBtn.textContent = expanded ? "ย่อรายการ" : `ดูประกาศเพิ่มเติม (${ITEMS.length - SHOW})`;
+  }
+  moreBtn.addEventListener("click", () => {
+    expanded = !expanded; render();
+    if (!expanded) document.getElementById("warncard").scrollIntoView({ behavior: "smooth" });
+  });
+  (async () => {
+    let d = null;
+    for (const u of URLS) {
+      try { const r = await fetch(u + "?v=" + Math.floor(Date.now() / 300000), { cache: "no-cache" }); if (r.ok) { d = await r.json(); break; } } catch (e) {}
+    }
+    if (!d) { listEl.innerHTML = '<div class="msg">โหลดประกาศไม่ได้ — ดูได้ที่ <a href="https://www.tmd.go.th/warning-and-events/warning-storm" target="_blank" rel="noopener">tmd.go.th</a></div>'; return; }
+    ITEMS = d.announcements || [];
+    const cap = (d.cap_alerts || []).filter(c => c.published && daysAgo(c.published.slice(0, 10)) <= 3);
+    document.getElementById("wn-cap").innerHTML = cap.map(c => `<div class="wn-cap"><div class="ic">${warnIc}</div><div>
+      <b>แจ้งเตือนภัย: ${esc(c.title)}</b> <span style="color:var(--muted);font-size:12px">· ${thaiDate(c.published)} ${hhmm(c.published)} น.</span>
+      <p>${esc(c.description)}</p></div></div>`).join("");
+    if (d.updated_at) document.getElementById("wn-upd").textContent = `ตรวจล่าสุด ${hhmm(d.updated_at)} น. · tmd.go.th ↗`;
+    render();
+  })();
+})();
 
 function greet() {
   const h = Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hour12: false, timeZone: "Asia/Bangkok" }).format(new Date()));
