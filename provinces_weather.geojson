@@ -1,7 +1,7 @@
 {
  "type": "FeatureCollection",
  "metadata": {
-  "updated_at": "2026-12-09T12:46:34+07:00",
+  "updated_at": "2026-12-09T12:55:38+07:00",
   "timezone": "Asia/Bangkok",
   "source": "Open-Meteo.com",
   "attribution": "Weather data by Open-Meteo.com (CC BY 4.0)",
@@ -45,7 +45,7 @@
     "today_rain_prob": 61,
     "today_rain_mm": 1.4,
     "today_uv_max": 7.05,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -75,7 +75,7 @@
     "today_rain_prob": 61,
     "today_rain_mm": 0.1,
     "today_uv_max": 7.0,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -105,7 +105,7 @@
     "today_rain_prob": 10,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.95,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -135,7 +135,7 @@
     "today_rain_prob": 61,
     "today_rain_mm": 0.1,
     "today_uv_max": 7.05,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -165,7 +165,7 @@
     "today_rain_prob": 6,
     "today_rain_mm": 0.0,
     "today_uv_max": 7.0,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -195,7 +195,7 @@
     "today_rain_prob": 67,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.95,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -225,7 +225,7 @@
     "today_rain_prob": 14,
     "today_rain_mm": 0.1,
     "today_uv_max": 6.95,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -255,7 +255,7 @@
     "today_rain_prob": 10,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.9,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -285,7 +285,7 @@
     "today_rain_prob": 21,
     "today_rain_mm": 0.1,
     "today_uv_max": 6.85,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -315,7 +315,7 @@
     "today_rain_prob": 18,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.7,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -345,7 +345,7 @@
     "today_rain_prob": 2,
     "today_rain_mm": 0.1,
     "today_uv_max": 6.75,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -375,7 +375,7 @@
     "today_rain_prob": 0,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.6,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -405,7 +405,7 @@
     "today_rain_prob": 35,
     "today_rain_mm": 0.2,
     "today_uv_max": 6.9,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -435,7 +435,7 @@
     "today_rain_prob": 35,
     "today_rain_mm": 0.8,
     "today_uv_max": 6.85,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -465,7 +465,7 @@
     "today_rain_prob": 13,
     "today_rain_mm": 0.1,
     "today_uv_max": 6.85,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -495,7 +495,7 @@
     "today_rain_prob": 6,
     "today_rain_mm": 0.0,
     "today_uv_max": 7.0,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -525,7 +525,7 @@
     "today_rain_prob": 41,
     "today_rain_mm": 0.8,
     "today_uv_max": 6.9,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -555,7 +555,7 @@
     "today_rain_prob": 10,
     "today_rain_mm": 0.1,
     "today_uv_max": 7.1,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -585,7 +585,7 @@
     "today_rain_prob": 14,
     "today_rain_mm": 0.0,
     "today_uv_max": 7.25,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -615,7 +615,7 @@
     "today_rain_prob": 80,
     "today_rain_mm": 3.4,
     "today_uv_max": 7.05,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -645,7 +645,7 @@
     "today_rain_prob": 98,
     "today_rain_mm": 1.5,
     "today_uv_max": 7.15,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -675,7 +675,7 @@
     "today_rain_prob": 100,
     "today_rain_mm": 3.9,
     "today_uv_max": 7.1,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -705,7 +705,7 @@
     "today_rain_prob": 99,
     "today_rain_mm": 4.5,
     "today_uv_max": 7.05,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -735,7 +735,7 @@
     "today_rain_prob": 25,
     "today_rain_mm": 2.2,
     "today_uv_max": 6.95,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -765,7 +765,7 @@
     "today_rain_prob": 37,
     "today_rain_mm": 1.6,
     "today_uv_max": 6.95,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -795,7 +795,7 @@
     "today_rain_prob": 69,
     "today_rain_mm": 0.7,
     "today_uv_max": 6.9,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -825,7 +825,7 @@
     "today_rain_prob": 0,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.1,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -855,7 +855,7 @@
     "today_rain_prob": 0,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.2,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -885,7 +885,7 @@
     "today_rain_prob": 0,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.4,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -915,7 +915,7 @@
     "today_rain_prob": 0,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.35,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -945,7 +945,7 @@
     "today_rain_prob": 0,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.3,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -975,7 +975,7 @@
     "today_rain_prob": 0,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.15,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -1005,7 +1005,7 @@
     "today_rain_prob": 0,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.0,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -1035,7 +1035,7 @@
     "today_rain_prob": 0,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.3,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -1065,7 +1065,7 @@
     "today_rain_prob": 0,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.3,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -1095,7 +1095,7 @@
     "today_rain_prob": 0,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.55,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -1125,7 +1125,7 @@
     "today_rain_prob": 0,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.55,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -1155,7 +1155,7 @@
     "today_rain_prob": 0,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.4,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -1185,7 +1185,7 @@
     "today_rain_prob": 0,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.45,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -1215,7 +1215,7 @@
     "today_rain_prob": 0,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.65,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -1245,7 +1245,7 @@
     "today_rain_prob": 0,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.5,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -1275,7 +1275,7 @@
     "today_rain_prob": 0,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.5,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -1305,7 +1305,7 @@
     "today_rain_prob": 0,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.6,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -1335,7 +1335,7 @@
     "today_rain_prob": 0,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.9,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -1365,7 +1365,7 @@
     "today_rain_prob": 14,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.85,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -1395,7 +1395,7 @@
     "today_rain_prob": 39,
     "today_rain_mm": 0.8,
     "today_uv_max": 6.85,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -1425,7 +1425,7 @@
     "today_rain_prob": 76,
     "today_rain_mm": 1.6,
     "today_uv_max": 6.55,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -1455,7 +1455,7 @@
     "today_rain_prob": 57,
     "today_rain_mm": 1.3,
     "today_uv_max": 6.6,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -1485,7 +1485,7 @@
     "today_rain_prob": 14,
     "today_rain_mm": 0.4,
     "today_uv_max": 6.5,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -1515,7 +1515,7 @@
     "today_rain_prob": 31,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.55,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -1545,7 +1545,7 @@
     "today_rain_prob": 0,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.55,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -1575,7 +1575,7 @@
     "today_rain_prob": 0,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.4,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -1605,7 +1605,7 @@
     "today_rain_prob": 0,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.25,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -1635,7 +1635,7 @@
     "today_rain_prob": 0,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.3,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -1665,7 +1665,7 @@
     "today_rain_prob": 0,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.15,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -1695,7 +1695,7 @@
     "today_rain_prob": 0,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.3,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -1725,7 +1725,7 @@
     "today_rain_prob": 0,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.05,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -1755,7 +1755,7 @@
     "today_rain_prob": 0,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.25,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -1785,7 +1785,7 @@
     "today_rain_prob": 0,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.2,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -1815,7 +1815,7 @@
     "today_rain_prob": 0,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.35,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -1845,7 +1845,7 @@
     "today_rain_prob": 0,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.4,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -1875,7 +1875,7 @@
     "today_rain_prob": 0,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.4,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -1905,7 +1905,7 @@
     "today_rain_prob": 8,
     "today_rain_mm": 0.0,
     "today_uv_max": 6.45,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -1935,7 +1935,7 @@
     "today_rain_prob": 25,
     "today_rain_mm": 0.0,
     "today_uv_max": 7.45,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -1965,7 +1965,7 @@
     "today_rain_prob": 58,
     "today_rain_mm": 0.4,
     "today_uv_max": 6.85,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -1995,7 +1995,7 @@
     "today_rain_prob": 27,
     "today_rain_mm": 2.3,
     "today_uv_max": 7.5,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -2025,7 +2025,7 @@
     "today_rain_prob": 55,
     "today_rain_mm": 0.6,
     "today_uv_max": 7.35,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -2055,7 +2055,7 @@
     "today_rain_prob": 73,
     "today_rain_mm": 0.2,
     "today_uv_max": 6.8,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -2085,7 +2085,7 @@
     "today_rain_prob": 94,
     "today_rain_mm": 2.5,
     "today_uv_max": 6.5,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -2115,7 +2115,7 @@
     "today_rain_prob": 70,
     "today_rain_mm": 5.4,
     "today_uv_max": 7.65,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -2145,7 +2145,7 @@
     "today_rain_prob": 73,
     "today_rain_mm": 0.6,
     "today_uv_max": 7.45,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -2175,7 +2175,7 @@
     "today_rain_prob": 85,
     "today_rain_mm": 3.6,
     "today_uv_max": 7.5,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -2205,7 +2205,7 @@
     "today_rain_prob": 96,
     "today_rain_mm": 5.3,
     "today_uv_max": 7.25,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -2235,7 +2235,7 @@
     "today_rain_prob": 33,
     "today_rain_mm": 1.0,
     "today_uv_max": 5.65,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -2265,7 +2265,7 @@
     "today_rain_prob": 93,
     "today_rain_mm": 1.8,
     "today_uv_max": 6.25,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -2295,7 +2295,7 @@
     "today_rain_prob": 93,
     "today_rain_mm": 4.6,
     "today_uv_max": 5.25,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   },
   {
@@ -2325,7 +2325,7 @@
     "today_rain_prob": 61,
     "today_rain_mm": 1.0,
     "today_uv_max": 7.3,
-    "updated_at": "2026-12-09T12:46:34+07:00"
+    "updated_at": "2026-12-09T12:55:38+07:00"
    }
   }
  ]
