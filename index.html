@@ -55,6 +55,12 @@
   .seg button { white-space: nowrap; border: 0; background: none; height: 36px; min-width: 38px; padding: 0 10px; border-radius: 18px; cursor: pointer; color: var(--muted); display: grid; place-items: center; font-weight: 600; }
   .seg button.on { background: var(--tile-hover); color: var(--text); }
   .seg svg { width: 18px; height: 18px; }
+  .refresh-btn { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--line); background: var(--card); color: var(--muted); cursor: pointer; font-size: 13px; font-weight: 600; white-space: nowrap; transition: color .18s, border-color .18s, background .18s; }
+  .refresh-btn:hover { color: var(--text); border-color: var(--accent); background: var(--tile); }
+  .refresh-btn svg { width: 16px; height: 16px; flex: none; }
+  .refresh-btn.spinning svg { animation: spin .8s linear infinite; color: var(--accent); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (max-width: 520px) { .refresh-btn span { display: none; } .refresh-btn { padding: 0 13px; } }
 
   /* การ์ด */
   .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 20px; }
@@ -307,6 +313,10 @@
         <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
       </div>
       <div class="toggles">
+        <button type="button" class="refresh-btn" id="btn-refresh" title="รีเฟรชข้อมูลตอนนี้ (รีเฟรชอัตโนมัติทุก 1 ชม.)" aria-label="รีเฟรชข้อมูล">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          <span id="refresh-lbl">รีเฟรชทุก 1 ชม.</span>
+        </button>
         <div class="seg" role="group" aria-label="หน่วยอุณหภูมิ">
           <button data-unit="C" class="on">°C</button><button data-unit="F">°F</button>
         </div>
@@ -473,10 +483,11 @@ const today = p => p.daily[0] || {};
 let DATA = null, SEL = null, METRIC = "temp";
 const markers = {};
 
-async function loadData() {
+async function loadData(force = false) {
+  const bust = force ? Date.now() : Math.floor(Date.now() / 600000);
   for (const url of DATA_URLS) {
     try {
-      const res = await fetch(url + "?v=" + Math.floor(Date.now() / 600000), { cache: "no-cache" });
+      const res = await fetch(url + "?v=" + bust, { cache: force ? "no-store" : "no-cache" });
       if (res.ok) return await res.json();
     } catch (e) { /* ลอง URL ถัดไป */ }
   }
@@ -693,7 +704,7 @@ addEventListener("scroll", syncNav, { passive: true });
 syncNav();
 
 /* ---------- ประกาศกรมอุตุนิยมวิทยา ---------- */
-(function () {
+const loadWarnings = (function () {
   const URLS = ["tmd_warnings.json", "https://raw.githubusercontent.com/nawakonnakhonchai-wq/WeatherForecastDaily/main/tmd_warnings.json"];
   const SHOW = 5;
   const listEl = document.getElementById("wn-list"), moreBtn = document.getElementById("wn-more");
@@ -729,12 +740,16 @@ syncNav();
     expanded = !expanded; render();
     if (!expanded) document.getElementById("warncard").scrollIntoView({ behavior: "smooth" });
   });
-  (async () => {
+  async function fetchWarnings(force = false) {
+    const bust = force ? Date.now() : Math.floor(Date.now() / 300000);
     let d = null;
     for (const u of URLS) {
-      try { const r = await fetch(u + "?v=" + Math.floor(Date.now() / 300000), { cache: "no-cache" }); if (r.ok) { d = await r.json(); break; } } catch (e) {}
+      try { const r = await fetch(u + "?v=" + bust, { cache: force ? "no-store" : "no-cache" }); if (r.ok) { d = await r.json(); break; } } catch (e) {}
     }
-    if (!d) { listEl.innerHTML = '<div class="msg">โหลดประกาศไม่ได้ — ดูได้ที่ <a href="https://www.tmd.go.th/warning-and-events/warning-storm" target="_blank" rel="noopener">tmd.go.th</a></div>'; return; }
+    if (!d) {
+      if (!ITEMS.length) listEl.innerHTML = '<div class="msg">โหลดประกาศไม่ได้ — ดูได้ที่ <a href="https://www.tmd.go.th/warning-and-events/warning-storm" target="_blank" rel="noopener">tmd.go.th</a></div>';
+      return;
+    }
     ITEMS = d.announcements || [];
     const cap = (d.cap_alerts || []).filter(c => c.published && daysAgo(c.published.slice(0, 10)) <= 3);
     document.getElementById("wn-cap").innerHTML = cap.map(c => `<div class="wn-cap"><div class="ic">${warnIc}</div><div>
@@ -742,7 +757,9 @@ syncNav();
       <p>${esc(c.description)}</p></div></div>`).join("");
     if (d.updated_at) document.getElementById("wn-upd").textContent = `ตรวจล่าสุด ${hhmm(d.updated_at)} น. · tmd.go.th ↗`;
     render();
-  })();
+  }
+  fetchWarnings(false);
+  return fetchWarnings;
 })();
 
 function greet() {
@@ -751,24 +768,84 @@ function greet() {
 }
 greet();
 
-loadData().then(data => {
-  DATA = data;
-  const u = data.updated_at;
-  document.getElementById("updated").textContent = `อัปเดตล่าสุด ${thaiDate(u)} เวลา ${u.slice(11, 16)} น.`;
-  for (const p of data.provinces) {
-    markers[p.id] = L.circleMarker([p.lat, p.lon], { radius: 8, weight: 1.5, color: "#fff", fillOpacity: .95 })
-      .bindTooltip("", { direction: "top", offset: [0, -6] })
-      .on("click", () => select(p.id))
-      .addTo(map);
+/* ---------- รีเฟรชข้อมูลอัตโนมัติทุก 1 ชั่วโมง ---------- */
+const AUTO_REFRESH_MS = 60 * 60 * 1000;
+let lastRefreshAt = Date.now(), refreshTimer = null, isRefreshing = false, initialized = false;
+const refreshBtn = document.getElementById("btn-refresh");
+const refreshLbl = document.getElementById("refresh-lbl");
+const fmtTHTime = ts => new Intl.DateTimeFormat("th-TH", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Bangkok" }).format(new Date(ts));
+
+function updateRefreshMeta() {
+  const nextStr = fmtTHTime(lastRefreshAt + AUTO_REFRESH_MS);
+  if (refreshBtn) refreshBtn.title = `รีเฟรชข้อมูลตอนนี้ (รีเฟรชอัตโนมัติทุก 1 ชม. · ครั้งถัดไป ${nextStr} น.)`;
+  if (DATA && DATA.updated_at) {
+    const u = DATA.updated_at;
+    document.getElementById("updated").textContent = `อัปเดตล่าสุด ${thaiDate(u)} เวลา ${u.slice(11, 16)} น. · รีเฟรชหน้าอัตโนมัติทุก 1 ชม. (ครั้งถัดไป ${nextStr} น.)`;
   }
-  buildPicker();
-  map.fitBounds(L.latLngBounds(data.provinces.map(p => [p.lat, p.lon])), { padding: [20, 20] });
-  const fromHash = location.hash.slice(1).toUpperCase();
-  const start = [fromHash, store.get("wx-province"), "BKK"].find(id => id && data.provinces.some(p => p.id === id));
-  select(start);
+}
+
+function applyWeatherData(data) {
+  DATA = data;
+  if (!initialized) {
+    for (const p of data.provinces) {
+      markers[p.id] = L.circleMarker([p.lat, p.lon], { radius: 8, weight: 1.5, color: "#fff", fillOpacity: .95 })
+        .bindTooltip("", { direction: "top", offset: [0, -6] })
+        .on("click", () => select(p.id))
+        .addTo(map);
+    }
+    buildPicker();
+    map.fitBounds(L.latLngBounds(data.provinces.map(p => [p.lat, p.lon])), { padding: [20, 20] });
+    const fromHash = location.hash.slice(1).toUpperCase();
+    const start = [fromHash, store.get("wx-province"), "BKK"].find(id => id && data.provinces.some(p => p.id === id));
+    initialized = true;
+    select(start);
+  } else {
+    const keepId = (SEL && SEL.id) || store.get("wx-province") || "BKK";
+    SEL = data.provinces.find(p => p.id === keepId) || data.provinces[0];
+    renderAll();
+  }
+  updateRefreshMeta();
+}
+
+function scheduleNextRefresh() {
+  if (refreshTimer) clearTimeout(refreshTimer);
+  refreshTimer = setTimeout(() => refreshAll(), AUTO_REFRESH_MS);
+}
+
+async function refreshAll() {
+  if (isRefreshing) return;
+  isRefreshing = true;
+  if (refreshBtn) refreshBtn.classList.add("spinning");
+  if (refreshLbl) refreshLbl.textContent = "กำลังรีเฟรช…";
+  greet();
+  try {
+    const [wxRes] = await Promise.allSettled([loadData(true), loadWarnings(true)]);
+    if (wxRes.status === "fulfilled") applyWeatherData(wxRes.value);
+  } finally {
+    lastRefreshAt = Date.now();
+    updateRefreshMeta();
+    scheduleNextRefresh();
+    isRefreshing = false;
+    if (refreshBtn) refreshBtn.classList.remove("spinning");
+    if (refreshLbl) refreshLbl.textContent = "รีเฟรชทุก 1 ชม.";
+  }
+}
+
+if (refreshBtn) refreshBtn.addEventListener("click", () => refreshAll());
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && Date.now() - lastRefreshAt >= AUTO_REFRESH_MS) {
+    refreshAll();
+  }
+});
+
+loadData(false).then(data => {
+  lastRefreshAt = Date.now();
+  applyWeatherData(data);
+  scheduleNextRefresh();
 }).catch(err => {
   console.error(err);
   document.getElementById("nowcard").innerHTML = '<div class="msg">ยังไม่มีข้อมูล — รัน workflow “Update Open-Meteo 77 Provinces” ในแท็บ Actions แล้วเปิดหน้านี้ใหม่</div>';
+  scheduleNextRefresh();
 });
 </script>
 <script src="slide-hl.js"></script>
