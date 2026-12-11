@@ -55,12 +55,17 @@
   .seg button { white-space: nowrap; border: 0; background: none; height: 36px; min-width: 38px; padding: 0 10px; border-radius: 18px; cursor: pointer; color: var(--muted); display: grid; place-items: center; font-weight: 600; }
   .seg button.on { background: var(--tile-hover); color: var(--text); }
   .seg svg { width: 18px; height: 18px; }
-  .refresh-btn { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--line); background: var(--card); color: var(--muted); cursor: pointer; font-size: 13px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; transition: color .18s, border-color .18s, background .18s; }
-  .refresh-btn:hover { color: var(--text); border-color: var(--accent); background: var(--tile); }
-  .refresh-btn svg { width: 16px; height: 16px; flex: none; }
-  .refresh-btn.spinning svg { animation: spin .8s linear infinite; color: var(--accent); }
+  .refresh-btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 15px; border-radius: 22px; border: 1.5px solid var(--line); background: var(--card); color: var(--muted); cursor: pointer; font-size: 14px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; transition: color .18s, border-color .18s, background .18s; }
+  .refresh-btn:hover { border-color: #16a34a; color: var(--text); }
+  .refresh-btn.on { background: rgba(22, 163, 74, .14); border-color: rgba(74, 222, 128, .42); color: #4ade80; }
+  :root[data-theme="light"] .refresh-btn.on { background: #effef4; border-color: #9be8b8; color: #15803d; }
+  .refresh-btn .chk { width: 18px; height: 18px; border-radius: 5px; border: 1.8px solid currentColor; display: grid; place-items: center; flex: none; transition: background .18s, border-color .18s; }
+  .refresh-btn.on .chk { background: #16a34a; border-color: #16a34a; color: #fff; }
+  .refresh-btn .chk svg { width: 13px; height: 13px; opacity: 0; transition: opacity .15s; }
+  .refresh-btn.on .chk svg { opacity: 1; }
+  .refresh-btn.spinning .chk svg { animation: spin .8s linear infinite; }
+  .refresh-btn .cd { margin-left: 2px; }
   @keyframes spin { to { transform: rotate(360deg); } }
-  @media (max-width: 520px) { .refresh-btn span { display: none; } .refresh-btn { padding: 0 13px; } }
 
   /* การ์ด */
   .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 20px; }
@@ -313,9 +318,10 @@
         <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
       </div>
       <div class="toggles">
-        <button type="button" class="refresh-btn" id="btn-refresh" title="รีเฟรชข้อมูลตอนนี้ (รีเฟรชอัตโนมัติทุก 1 ชม.)" aria-label="รีเฟรชข้อมูล">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
-          <span id="refresh-lbl">60:00</span>
+        <button type="button" class="refresh-btn on" id="btn-refresh" role="switch" aria-checked="true" title="เปิด/ปิด การรีเฟรชอัตโนมัติทุก 1 ชม." aria-label="รีเฟรชอัตโนมัติทุก 1 ชั่วโมง">
+          <span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+          <span id="refresh-txt">อัตโนมัติ</span>
+          <span class="cd" id="refresh-lbl">60:00</span>
         </button>
         <div class="seg" role="group" aria-label="หน่วยอุณหภูมิ">
           <button data-unit="C" class="on">°C</button><button data-unit="F">°F</button>
@@ -770,27 +776,43 @@ greet();
 
 /* ---------- รีเฟรชข้อมูลอัตโนมัติทุก 1 ชั่วโมง ---------- */
 const AUTO_REFRESH_MS = 60 * 60 * 1000;
+let autoRefresh = store.get("wx-autorefresh") !== "off";
 let lastRefreshAt = Date.now(), isRefreshing = false, initialized = false;
 const refreshBtn = document.getElementById("btn-refresh");
+const refreshTxt = document.getElementById("refresh-txt");
 const refreshLbl = document.getElementById("refresh-lbl");
 const fmtTHTime = ts => new Intl.DateTimeFormat("th-TH", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Bangkok" }).format(new Date(ts));
 const fmtCountdown = ms => {
   const totalSec = Math.max(0, Math.ceil(ms / 1000));
   const m = Math.floor(totalSec / 60), s = totalSec % 60;
-  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  return `${m}:${String(s).padStart(2, "0")}`;
 };
+
+function syncRefreshBtn() {
+  if (!refreshBtn) return;
+  refreshBtn.classList.toggle("on", autoRefresh);
+  refreshBtn.setAttribute("aria-checked", String(autoRefresh));
+  if (refreshTxt) refreshTxt.textContent = isRefreshing ? "กำลังรีเฟรช…" : "อัตโนมัติ";
+  if (refreshLbl) refreshLbl.hidden = !autoRefresh || isRefreshing;
+}
 
 function updateRefreshMeta() {
   const nextStr = fmtTHTime(lastRefreshAt + AUTO_REFRESH_MS);
-  if (refreshBtn) refreshBtn.title = `คลิกเพื่อรีเฟรชทันที (รีเฟรชอัตโนมัติทุก 1 ชม. · ครั้งถัดไป ${nextStr} น.)`;
+  if (refreshBtn) {
+    refreshBtn.title = autoRefresh
+      ? `คลิกเพื่อปิดการรีเฟรชอัตโนมัติ (ครั้งถัดไป ${nextStr} น.)`
+      : "คลิกเพื่อเปิดการรีเฟรชอัตโนมัติทุก 1 ชม.";
+  }
   if (DATA && DATA.updated_at) {
     const u = DATA.updated_at;
-    document.getElementById("updated").textContent = `อัปเดตล่าสุด ${thaiDate(u)} เวลา ${u.slice(11, 16)} น. · รีเฟรชหน้าอัตโนมัติทุก 1 ชม. (ครั้งถัดไป ${nextStr} น.)`;
+    document.getElementById("updated").textContent = autoRefresh
+      ? `อัปเดตล่าสุด ${thaiDate(u)} เวลา ${u.slice(11, 16)} น. · รีเฟรชหน้าอัตโนมัติทุก 1 ชม. (ครั้งถัดไป ${nextStr} น.)`
+      : `อัปเดตล่าสุด ${thaiDate(u)} เวลา ${u.slice(11, 16)} น. · ปิดการรีเฟรชอัตโนมัติ`;
   }
 }
 
 function tickCountdown() {
-  if (isRefreshing) return;
+  if (!autoRefresh || isRefreshing) return;
   const rem = (lastRefreshAt + AUTO_REFRESH_MS) - Date.now();
   if (rem <= 0) {
     refreshAll();
@@ -826,21 +848,32 @@ async function refreshAll() {
   if (isRefreshing) return;
   isRefreshing = true;
   if (refreshBtn) refreshBtn.classList.add("spinning");
-  if (refreshLbl) refreshLbl.textContent = "กำลังรีเฟรช…";
+  syncRefreshBtn();
   greet();
   try {
     const [wxRes] = await Promise.allSettled([loadData(true), loadWarnings(true)]);
     if (wxRes.status === "fulfilled") applyWeatherData(wxRes.value);
   } finally {
     lastRefreshAt = Date.now();
-    updateRefreshMeta();
     isRefreshing = false;
     if (refreshBtn) refreshBtn.classList.remove("spinning");
+    syncRefreshBtn();
+    updateRefreshMeta();
     tickCountdown();
   }
 }
 
-if (refreshBtn) refreshBtn.addEventListener("click", () => refreshAll());
+syncRefreshBtn();
+if (refreshBtn) {
+  refreshBtn.addEventListener("click", () => {
+    autoRefresh = !autoRefresh;
+    store.set("wx-autorefresh", autoRefresh ? "on" : "off");
+    if (autoRefresh) lastRefreshAt = Date.now();
+    syncRefreshBtn();
+    updateRefreshMeta();
+    tickCountdown();
+  });
+}
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") tickCountdown();
 });
