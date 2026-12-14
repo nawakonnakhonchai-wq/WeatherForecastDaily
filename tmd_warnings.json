@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T21:56+07:00",
+  "updated_at": "2026-12-14T12:32+07:00",
   "source": "https://www.tmd.go.th/warning-and-events/warning-storm",
   "announcements": [
     {
@@ -285,13 +285,6 @@
       "published": "2026-12-11T09:30+07:00",
       "url": "https://www.tmd.go.th/uploads/CAP/CAPTMD20261211163109_2.xml",
       "id": "TMD20261211163109_2"
-    },
-    {
-      "title": "ฝนตกหนัก",
-      "description": "ภาคใต้ตอนล่างมีฝนตกหนักบางแห่ง ขอให้ประชาชนในบริเวณดังกล่าวระวังอันตรายจากฝนตกหนักไว้ด้วย ทั้งนี้เนื่องจากมรสุมตะวันออกเฉียงเหนือยังคงพัดปกคลุมอ่าวไทย และภาคใต้",
-      "published": "2026-12-10T23:00+07:00",
-      "url": "https://www.tmd.go.th/uploads/CAP/CAPTMD20261211050943_2.xml",
-      "id": "TMD20261211050943_2"
     }
   ]
 }
