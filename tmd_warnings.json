@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T23:58+07:00",
+  "updated_at": "2026-12-16T14:56+07:00",
   "source": "https://www.tmd.go.th/warning-and-events/warning-storm",
   "announcements": [
     {
@@ -250,13 +250,6 @@
       "published": "2026-12-13T09:23+07:00",
       "url": "https://www.tmd.go.th/uploads/CAP/CAPTMD20261213162311_2.xml",
       "id": "TMD20261213162311_2"
-    },
-    {
-      "title": "ฝนตกหนัก",
-      "description": "ภาคใต้ตอนล่างมีฝนตกหนักบางแห่ง ทั้งนี้เนื่องจากมรสุมตะวันออกเฉียงเหนือยังคงพัดปกคลุมอ่าวไทย และภาคใต้",
-      "published": "2026-12-12T22:27+07:00",
-      "url": "https://www.tmd.go.th/uploads/CAP/CAPTMD20261213052735_2.xml",
-      "id": "TMD20261213052735_2"
     }
   ]
 }
